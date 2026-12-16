@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preparar batalla - Batalla Naval</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Batalla Naval</p>
+                <h1>Preparar batalla</h1>
+                <p class="page-introduction">Configura la partida y despliega tu flota.</p>
+            </div>
+            <span id="estadoPagina" class="status-message" role="status"></span>
+        </header>
+
+        <section id="configuracionPanel" class="content-card" aria-labelledby="configuracionTitulo">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Nueva partida</p>
+                    <h2 id="configuracionTitulo">Configuración de la batalla</h2>
+                </div>
+            </div>
+
+            <form id="prepararBatallaForm" class="battle-form">
+                <div class="form-field form-field-wide">
+                    <label for="lugarCombate">Lugar del combate</label>
+                    <input id="lugarCombate" name="lugarCombate" type="text"
+                           placeholder="Opcional: se generará uno si queda vacío">
+                </div>
+
+                <div class="form-field">
+                    <label for="tactica">Táctica de juego</label>
+                    <select id="tactica" name="tactica">
+                        <option value="">Seleccione una táctica</option>
+                    </select>
+                </div>
+
+                <fieldset class="form-fieldset">
+                    <legend>Océano</legend>
+                    <div class="form-grid form-grid-two">
+                        <div class="form-field">
+                            <label for="celdasHorizontales">Celdas horizontales</label>
+                            <input id="celdasHorizontales" name="celdasHorizontales" type="number" value="10">
+                        </div>
+                        <div class="form-field">
+                            <label for="celdasVerticales">Celdas verticales</label>
+                            <input id="celdasVerticales" name="celdasVerticales" type="number" value="10">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-fieldset form-field-wide">
+                    <legend>Flota</legend>
+                    <p class="field-help">Ingrese una cantidad entre 0 y 6 para cada tipo.</p>
+                    <div id="tiposBarco" class="fleet-config-grid"></div>
+                </fieldset>
+
+                <div class="form-actions form-field-wide">
+                    <button class="button button-primary" type="submit">Continuar</button>
+                    <button id="volverConfiguracion" class="button button-secondary" type="button" hidden>
+                        Volver
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section id="desplieguePanel" class="content-card deployment-panel" aria-labelledby="despliegueTitulo" hidden>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Despliegue</p>
+                    <h2 id="despliegueTitulo">Desplegando la Flota</h2>
+                    <p id="lugarDespliegue" class="page-introduction"></p>
+                </div>
+                <p id="leyendaAccion" class="deployment-instruction" aria-live="polite"></p>
+            </div>
+
+            <div class="deployment-layout">
+                <aside class="deployment-controls">
+                    <fieldset class="form-fieldset">
+                        <legend>Barcos disponibles</legend>
+                        <select id="barcosDisponibles" class="ship-list" size="8"
+                                aria-label="Barcos disponibles"></select>
+                    </fieldset>
+
+                    <fieldset class="form-fieldset">
+                        <legend>Orientación</legend>
+                        <label class="radio-option">
+                            <input type="radio" name="orientacion" value="horizontal" checked>
+                            Horizontal
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="orientacion" value="vertical">
+                            Vertical
+                        </label>
+                    </fieldset>
+
+                    <div class="form-actions deployment-actions">
+                        <button id="librarBatalla" class="button button-primary" type="button">
+                            Librar batalla
+                        </button>
+                        <button id="volverSala" class="button button-secondary" type="button">
+                            Volver a la sala de operaciones
+                        </button>
+                    </div>
+                </aside>
+
+                <div id="tablero" class="deployment-board" aria-label="Tableros de batalla"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="utilesVista.js"></script>
+    <script src="servidor.js"></script>
+    <script src="CommandDispatcher.js"></script>
+    <script src="SSECommandDispatcher.js"></script>
+    <script src="BattleShipBoard.js"></script>
+    <script>
+    {
+
+        const configuracionPanel = document.getElementById('configuracionPanel');
+        const desplieguePanel = document.getElementById('desplieguePanel');
+        const form = document.getElementById('prepararBatallaForm');
+        const tiposBarco = document.getElementById('tiposBarco');
+        const tactica = document.getElementById('tactica');
+        const estadoPagina = document.getElementById('estadoPagina');
+        const lugarDespliegue = document.getElementById('lugarDespliegue');
+        const barcosDisponibles = document.getElementById('barcosDisponibles');
+        const leyendaAccion = document.getElementById('leyendaAccion');
+        const librarBatalla = document.getElementById('librarBatalla');
+        const volverSala = document.getElementById('volverSala');
+        const orientaciones = document.querySelectorAll('input[name="orientacion"]');
+
+        const parametros = new URLSearchParams(window.location.search);
+        let batallaId = parametros.get('id');
+        if (batallaId !== null) {
+            batallaId = Number(batallaId);
+        }
+        let librarBatallaUrl = null;
+        let board = null;
+        const URL_SSE = '/prepararBatalla/registrarSSE';
+        let URL_CIERRE = null;
+        if (batallaId !== null) {
+            URL_CIERRE = '/prepararBatalla/vistaDesconectada?id=' + encodeURIComponent(batallaId);
+        }
+
+        const view = dispatcher.registerView('prepararNuevaBatalla', {
+            urlInicio: '/prepararBatalla/vistaConectada',
+            urlCierre: URL_CIERRE,
+            onError: (status, texto) => mostrarMensaje(`Error ${status}: ${texto}`),
+            onException: (mensaje) => { estadoPagina.textContent = ''; mostrarMensaje(mensaje); }
+        });
+
+        view.handler('tiposBarco', (tipos) => {
+            tiposBarco.replaceChildren();
+            tipos.forEach((tipo) => {
+                const campo = document.createElement('div');
+                campo.className = 'form-field';
+                campo.innerHTML = `
+                    <label for="barco-${slug(tipo.nombre)}">${escapeHtml(tipo.nombre)} (${tipo.tamaño})</label>
+                    <input id="barco-${slug(tipo.nombre)}" name="${nombreCampo(tipo.nombre)}"
+                           type="number" value="1">
+                `;
+                tiposBarco.appendChild(campo);
+            });
+        });
+
+        view.handler('tacticas', (tacticas) => {
+            tactica.replaceChildren(new Option('Seleccione una táctica', ''));
+            tacticas.forEach((opcion) => {
+                tactica.appendChild(new Option(opcion.nombre, opcion.nombre));
+            });
+        });
+
+        view.handler('mensaje', (texto) => {
+            mostrarMensaje(texto);
+        });
+
+        view.handler('batallaCreada', (batalla) => {
+            batallaId = batalla.id;
+            lugarDespliegue.textContent = `Lugar del combate: ${batalla.lugarCombate}`;
+            URL_CIERRE = '/prepararBatalla/vistaDesconectada?id=' + encodeURIComponent(batallaId);
+            view.urlCierre = URL_CIERRE;
+            dispatcher.registerCloseView(URL_CIERRE, {}, view.cleanup);
+        });
+
+        view.handler('desplegarFlota', (id) => {
+            batallaId = id;
+            configuracionPanel.hidden = true;
+            desplieguePanel.hidden = false;
+            estadoPagina.textContent = '';
+            crearTablero();
+            dispatcher.submit('/prepararBatalla/inicializarDespliegue', { id });
+        });
+
+        view.handler('inicializar', (datos) => {
+            lugarDespliegue.textContent = `Lugar del combate: ${datos.lugarCombate}`;
+            actualizarListener();
+        });
+
+        view.handler('barcosDisponibles', (barcos) => {
+            barcosDisponibles.replaceChildren();
+            barcos.forEach((barco) => {
+                barcosDisponibles.appendChild(new Option(
+                    `${barco.nombre} (${barco.tamaño})`,
+                    barco.indice
+                ));
+            });
+            barcosDisponibles.selectedIndex = barcos.length > 0 ? 0 : -1;
+            actualizarListener();
+        });
+
+        view.handler('leyendaAccion', (texto) => {
+            leyendaAccion.textContent = texto;
+        });
+
+        view.handler('librarBatalla', (url) => {
+            librarBatallaUrl = url;
+        });
+
+        view.handler('librarBatallaValidada', (url) => {
+            if (batallaId !== null) {
+                window.location.href = url;
+            }
+        });
+
+        view.handler('volverSalaOperaciones', (url) => {
+            volverSala.dataset.url = url;
+        });
+
+        form.addEventListener('submit', (evento) => {
+            evento.preventDefault();
+            estadoPagina.textContent = 'Creando batalla...';
+            dispatcher.submit(
+                '/prepararBatalla/continuar',
+                new URLSearchParams(new FormData(form)).toString()
+            );
+        });
+
+        barcosDisponibles.addEventListener('change', actualizarListener);
+        orientaciones.forEach((orientacion) => {
+            orientacion.addEventListener('change', () => {
+                actualizarListener();
+                actualizarLeyendaOrientacion();
+            });
+        });
+
+        librarBatalla.addEventListener('click', () => {
+            if (librarBatallaUrl && batallaId !== null) {
+                dispatcher.submit('/prepararBatalla/verificarLibrarBatalla', { id: batallaId });
+            }
+        });
+
+        volverSala.addEventListener('click', () => {
+            window.location.href = volverSala.dataset.url || 'index.html';
+        });
+
+        if (batallaId !== null) {
+            configuracionPanel.hidden = true;
+            desplieguePanel.hidden = false;
+            estadoPagina.textContent = '';
+            crearTablero();
+            dispatcher.submit('/prepararBatalla/inicializarDespliegue', { id: batallaId });
+        }
+
+        async function cerrar() {
+            let respuesta = await mostrarConfirmacion(
+                "Se ha cerrado la aplicacion en esta ventana",
+                "Intenar volver a abrirla",
+                "Cerrar"
+            );
+            if (respuesta) {
+                location.reload();
+            } else {
+                document.body.innerHTML = '';
+            }
+        }
+
+        new SSECommandDispatcher(URL_SSE, dispatcher, cerrar);
+
+        function crearTablero() {
+            if (board) {
+                board.destroy();
+            }
+            board = new BattleShipBoard(
+                document.getElementById('tablero'),
+                dispatcher,
+                { anchoMaximo: 920, altoMaximo: 560, tamanoFuente: 13, tamanoIcono: 24 }
+            );
+            ajustarTablero(board);
+        }
+
+        function actualizarListener() {
+            if (!board || batallaId === null) {
+                return;
+            }
+            const orientacion = document.querySelector('input[name="orientacion"]:checked').value;
+            const indice = barcosDisponibles.value || '0';
+            board.escuchadorOceanoPropio =
+                `/prepararBatalla/ubicarBarco?id=${encodeURIComponent(batallaId)}`
+                + `&indiceBarco=${encodeURIComponent(indice)}`
+                + `&orientacion=${encodeURIComponent(orientacion)}`;
+            board.escuchadorOceanoEnemigo =
+                `/prepararBatalla/clickEnAguasEnemigas?id=${encodeURIComponent(batallaId)}`;
+        }
+
+        function actualizarLeyendaOrientacion() {
+            if (leyendaAccion.textContent === 'Batalla preparada' || !barcosDisponibles.value) {
+                return;
+            }
+            const barco = barcosDisponibles.selectedOptions[0];
+            const orientacion = document.querySelector('input[name="orientacion"]:checked').value;
+            leyendaAccion.textContent =
+                `Posicione su ${barco.textContent.split(' (')[0]} en forma ${orientacion}`;
+        }
+
+        function nombreCampo(nombre) {
+            return {
+                'Portaaviones': 'portaaviones',
+                'Acorazado': 'acorazados',
+                'Crucero': 'cruceros',
+                'Submarino': 'submarinos',
+                'Destructor': 'destructores'
+            }[nombre] || nombre.toLowerCase();
+        }
+
+        function slug(valor) {
+            return valor.toLowerCase().replaceAll(' ', '-');
+        }
+
+        function escapeHtml(valor) {
+            const elemento = document.createElement('span');
+            elemento.textContent = valor ?? '';
+            return elemento.innerHTML;
+        }
+
+        function mostrarError(mensaje) {
+            estadoPagina.textContent = mensaje;
+            estadoPagina.classList.add('error-message');
+        }
+
+        dispatcher.startView(view);
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Censo</title>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@9.1.0/dist/ionic/ionic.esm.js"></script>
+    <script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core@9.1.0/dist/ionic/ionic.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@9.1.0/css/ionic.bundle.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""></script>
+    <script src="js/demoApi.js"></script>
+    <script src="js/codigo.js" defer></script>
+    <style>
+        #listarPersonas, #agregarPersona { padding: 16px; }
+        #listarPersonas table { width: 100%; border-collapse: collapse; }
+        #listarPersonas th, #listarPersonas td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
+        #listarPersonas p { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <ion-app>
+        <ion-menu content-id="main-content" id="menu">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-title>Menu</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            <ion-content class="ion-padding">
+                <ion-list>
+                    <ion-item button id="btnAgregarPersona"  onclick="CerrarMenu()">Agregar Persona</ion-item>
+                    <ion-item button id="btnListarPersonas"  onclick="CerrarMenu()">Listado Personas</ion-item>
+                    <ion-item button id="btnMapa"  onclick="CerrarMenu()">Mapa</ion-item>
+                </ion-list>
+            </ion-content>
+        </ion-menu>
+        <div class="ion-page" id="main-content"></div>
+
+
+        <ion-page class="ion-page" id="pageAgregarPersona">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>Agregar Personas</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            <ion-content>
+                <div id="agregarPersona">
+                    <ion-input label="Nombre" type="text" placeholder="Ingrese el nombre de la persona" id="nombreAgregar"></ion-input>
+                    <ion-select label="Departamento" id="selectDepartamento">
+                    </ion-select>
+                    <ion-select label="Ciudad" id="selectCiudad">
+                    </ion-select>
+                    <ion-input label="Fecha de nacimiento" type="date" id="fchNacimiento"></ion-input>
+                    <ion-select label="Ocupacion" id="selectOcupacion">
+                    </ion-select>
+                    <ion-button id="btnAgregar">Agregar Persona</ion-button>
+                    <p id="errorAgregarPersona"></p>
+                </div>
+            </ion-content>
+        </ion-page>
+
+
+        <ion-page class="ion-page" id="pageListarPersonas">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>Listado de personas</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            <ion-content>
+                <div id="listarPersonas">
+                    <p id="cantidadMontevideo"></p>
+                    <p id="cantidadUsuario"></p>
+                    <p id="cantidadResto"></p>
+                    <ion-select label="Ocupacion" id="selectFiltro"></ion-select>
+                    <div style="overflow-x:auto"><table id="tableHTML"></table></div>
+                    <p id="msgListar"></p>
+                </div>
+            </ion-content>
+
+        </ion-page>
+
+        <ion-page class="ion-page" id="pageMapa">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>Mapa</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            <ion-content>
+                <div id="mapa">
+                    <style>
+                        #map {
+                            height: calc(100vh - 56px);
+                        }
+                    </style>
+                    <div id="map"></div>
+                </div>
+            </ion-content>
+        </ion-page>
+
+    </ion-app>
+
+
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santiago Sansalone, programador</title>
+<meta name="description" content="Proyectos de Santiago Sansalone, programador de Montevideo: .NET, Java, React y SQL. Varios se pueden usar desde el navegador.">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308080a'/%3E%3Cpath d='M7 6h4v20H7zM14 6h4v20h-4zM21 6h4v20h-4z' fill='%23ff5a3c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+
+<header class="barra">
+  <a class="marca" href="#arriba">Santiago Sansalone</a>
+  <nav aria-label="Secciones">
+    <a href="#trabajos" data-ir="1">Trabajos</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="cv/">CV</a>
+    <a class="boton chico" href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main id="arriba">
+  <section class="viaje" id="trabajos" aria-label="Inicio y trabajos">
+    <div class="escena">
+      <div class="luz uno"></div>
+      <div class="luz dos"></div>
+      <div class="muro" aria-hidden="true"></div>
+      <div class="velo"></div>
+
+      <div class="inicio">
+        <p class="ya"><strong>Disponible para trabajar</strong> <span>Incorporación inmediata</span></p>
+        <h1>Santiago Sansalone</h1>
+        <p class="lema">Soy programador, tengo 23 años y vivo en Montevideo. Estudio Analista Programador en ORT y busco trabajo como desarrollador.</p>
+        <p class="acciones"><a class="boton" href="#trabajos" data-ir="1">Ver los trabajos</a> <a class="boton borde" href="#contacto">Escribime</a></p>
+      </div>
+
+      <div class="pantalla" aria-hidden="true"><img src="img/batalla.jpg" alt=""><div class="tiras"></div></div>
+
+      <div class="fichas">
+        <article data-img="batalla" data-c="#b5dd4c" data-d="#2f6bff">
+          <h2>Batalla naval</h2>
+          <p class="datos">Java y Spring Boot. 2026, con Nawel Guerra.</p>
+          <p>Ubicás tu flota y disparás por turnos contra un jugador máquina, que puede usar tres tácticas distintas: en espiral, en orden o salir a cazar. Se pueden jugar partidas enteras y ver el registro en la sala de operaciones.</p>
+          <p><a class="boton" href="demos/batalla-naval/">Jugar Batalla naval</a></p>
+        </article>
+        <article data-img="gambeta" data-c="#ffa621" data-d="#12a05c">
+          <h2>Gambeta</h2>
+          <p class="datos">Juego web. 2026. Cofundador.</p>
+          <p>Un manager de fútbol para jugar una liga entera con amigos desde el navegador. Elegís un club, armás el plantel y mirás la fecha en vivo. Creé el banco visual de los partidos, aporté ideas, parte del código y diseño.</p>
+          <p><a class="boton" href="https://gambetagame.com/" target="_blank" rel="noopener">Ir a gambetagame.com</a></p>
+        </article>
+        <article data-img="observatorio" data-c="#2fd08f" data-d="#1f6bff">
+          <h2>Observatorio</h2>
+          <p class="datos">C#, ASP.NET Core y SQL Server. 2026, con Nawel Guerra.</p>
+          <p>Un club de astronomía presta telescopios a sus socios. La API controla que la montura aguante el peso, descuenta el stock, guarda una auditoría y le pregunta a Gemini si el equipo sirve para lo que querés mirar.</p>
+          <p><a class="boton" href="demos/observatorio/">Abrir Observatorio</a></p>
+        </article>
+        <article data-img="uruguayrp" data-c="#7cc0ff" data-d="#e0b400">
+          <h2>UruguayRP</h2>
+          <p class="datos">React. Programé la web, fui encargado del cuerpo administrativo y después me encargué de las ventas.</p>
+          <p>Un servidor de GTA V ambientado en Uruguay, con más de 30.000 usuarios registrados. En la web conocés el servidor, leés las normas, entrás a la tienda y seguís los pasos para empezar a jugar.</p>
+          <p><a class="boton" href="https://uruguayrp.com/" target="_blank" rel="noopener">Ir a uruguayrp.com</a></p>
+        </article>
+        <article data-img="movielist" data-c="#ff4454" data-d="#ff9a3d">
+          <h2>MovieList</h2>
+          <p class="datos">React, React Router y Chart.js. 2026.</p>
+          <p>Un panel para llevar las películas que viste. Se cargan por categoría, se filtran por fecha y el panel calcula tu género favorito y lo grafica.</p>
+          <p><a class="boton" href="demos/movielist/">Abrir MovieList</a></p>
+        </article>
+        <article data-img="despliegues" data-c="#ffc53d" data-d="#ff5a3c">
+          <h2>Despliegues</h2>
+          <p class="datos">Java. 2026.</p>
+          <p>Administra en qué regiones corre cada modelo de IA. Programé la cola, la pila y las listas dobles nodo por nodo, sin usar las de Java. Pasa los 95 tests del proyecto.</p>
+          <p><a class="boton" href="demos/despliegues/">Abrir Despliegues</a></p>
+        </article>
+        <article data-img="censo" data-c="#4c9bff" data-d="#2fd08f">
+          <h2>Censo</h2>
+          <p class="datos">Ionic, Capacitor y Leaflet. 2023.</p>
+          <p>Una app de Android para censistas. Registra personas por departamento y ciudad, las filtra por ocupación y las muestra en un mapa de Uruguay.</p>
+          <p><a class="boton" href="demos/censo/">Abrir Censo</a></p>
+        </article>
+        <article data-img="social" data-c="#c58bff" data-d="#ff5fa2">
+          <h2>Red social</h2>
+          <p class="datos">C# y ASP.NET Core MVC. 2023.</p>
+          <p>Miembros que publican, comentan y se mandan solicitudes de amistad, y un administrador que modera. Podés entrar como cualquiera de ellos.</p>
+          <p><a class="boton" href="demos/red-social/">Abrir Red social</a></p>
+        </article>
+        <article data-img="torneos" data-c="#3fd6e0" data-d="#4c6bff">
+          <h2>Torneos de kite</h2>
+          <p class="datos">SQL Server y MongoDB. 2023.</p>
+          <p>Base para torneos e inscripciones, con restricciones, índices, procedimientos almacenados y disparadores. En la pantalla, una de sus funciones.</p>
+        </article>
+        <article data-img="metro" data-c="#ff7ab6" data-d="#ff9a5c">
+          <h2>Metro</h2>
+          <p class="datos">SQL. 2022.</p>
+          <p>El modelo de una red de subte en nueve tablas: barrios, estaciones, líneas, trenes, vagones y molinetes. En la pantalla, cómo se relacionan.</p>
+        </article>
+        <article data-img="reservas" data-c="#ffd9a0" data-d="#7fb2ff">
+          <h2>Reservas</h2>
+          <p class="datos">JavaScript. 2022.</p>
+          <p>El obligatorio de Programación 1: reservas para restaurantes, museos y teatros, escrito sin librerías. En la pantalla, sus dos clases.</p>
+        </article>
+      </div>
+
+      <ol class="indice" aria-label="Ir a un trabajo"></ol>
+    </div>
+  </section>
+
+  <section class="banda" id="sobre-mi">
+    <h2>Sobre mí</h2>
+    <div class="yo">
+      <div>
+        <p class="grande">Programo en Java y C#, hago el frontend con React y trabajo con bases de datos SQL.</p>
+        <p>En la facultad hice APIs REST y proyectos en capas. También trabajé atendiendo al público y en un emprendimiento propio.</p>
+        <p><a class="boton" href="cv/">Ver mi CV</a></p>
+        <h3>Experiencia</h3>
+        <ul class="experiencia">
+          <li><strong>Emprendimiento propio</strong> Administración de stock, ventas y seguimiento de clientes. Reportes en Excel y Google Sheets, y campañas de publicidad digital.</li>
+          <li><strong>UruguayRP</strong> Desarrollo de la web en React. Encargado del cuerpo administrativo y después de las ventas.</li>
+          <li><strong>Gambeta, 2026</strong> Cofundador. Creé el banco visual de los partidos, aporté ideas, parte del código y diseño.</li>
+          <li><strong>PG Mercado de Carnes, 2024</strong> Atención al cliente, cobro en caja, y organización, reposición y control de productos.</li>
+        </ul>
+      </div>
+      <dl>
+        <dt>Educación</dt>
+        <dd>Analista Programador, Universidad ORT Uruguay, en curso</dd>
+        <dd>Bachillerato en Ingeniería, Colegio La Mennais, 2007 a 2021</dd>
+        <dt>Backend</dt>
+        <dd>Java, C#, .NET, ASP.NET MVC, LINQ, APIs REST</dd>
+        <dt>Frontend</dt>
+        <dd>JavaScript, React, Node, HTML, CSS, Bootstrap</dd>
+        <dt>Bases de datos</dt>
+        <dd>SQL Server, MySQL, MongoDB</dd>
+        <dt>Herramientas</dt>
+        <dd>Git, GitHub, AWS</dd>
+        <dt>Idiomas</dt>
+        <dd>Español nativo, inglés intermedio</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="banda" id="contacto">
+  <h2>¿Trabajamos juntos?</h2>
+  <p><a class="correo" href="mailto:santiago.sansalone@gmail.com">santiago.sansalone@gmail.com</a></p>
+  <p>Montevideo, Uruguay.<br><a href="https://github.com/SSansalone" target="_blank" rel="noopener">GitHub</a> <a href="cv/">CV</a> <a href="#arriba">Volver al inicio</a></p>
+</footer>
+
+<script src="pagina.js"></script>
+</body>
+</html>

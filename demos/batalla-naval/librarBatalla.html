@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librar batalla - Batalla Naval</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Batalla Naval</p>
+                <h1 id="lugarBatalla">Librar batalla</h1>
+                <p id="estadoBatalla" class="page-introduction">Cargando batalla...</p>
+            </div>
+            <div class="battle-header-actions">
+                <p>Ronda <strong id="numeroRonda">-</strong></p>
+                <button id="volverSalaOperaciones" class="button button-secondary" type="button">
+                    Volver a la sala de operaciones
+                </button>
+            </div>
+        </header>
+
+        <section class="content-card" aria-label="Tableros de batalla">
+            <div id="tablero" class="deployment-board" aria-label="Aguas propias y aguas enemigas"></div>
+        </section>
+    </main>
+
+    <script src="utilesVista.js"></script>
+    <script src="servidor.js"></script>
+    <script src="CommandDispatcher.js"></script>
+    <script src="SSECommandDispatcher.js"></script>
+    <script src="BattleShipBoard.js"></script>
+    <script>
+    {
+
+        const parametros = new URLSearchParams(window.location.search);
+        const batallaId = parametros.get('id');
+        const URL_SSE = '/librarBatalla/registrarSSE';
+        const URL_CIERRE = batallaId
+            ? `/librarBatalla/vistaDesconectada?id=${encodeURIComponent(batallaId)}`
+            : '/librarBatalla/vistaDesconectada';
+
+        let board = null;
+
+        const view = dispatcher.registerView('librarBatalla', {
+            urlInicio: '/librarBatalla/vistaConectada',
+            urlCierre: URL_CIERRE,
+            dataInicio: batallaId ? { id: batallaId } : {},
+            onError: (status, texto) => mostrarMensaje(`Error ${status}: ${texto}`),
+            onException: (mensaje) => mostrarMensaje(mensaje)
+        });
+
+        view.handler('lugarBatalla', (lugar) => {
+            document.getElementById('lugarBatalla').textContent = lugar;
+        });
+
+        view.handler('numeroRonda', (ronda) => {
+            document.getElementById('numeroRonda').textContent = ronda;
+        });
+
+        view.handler('estadoBatalla', (estado) => {
+            document.getElementById('estadoBatalla').textContent = `Estado: ${estado}`;
+        });
+
+        view.handler('inicializar', (datos) => {
+            if (board) {
+                board.destroy();
+            }
+            board = new BattleShipBoard(
+                document.getElementById('tablero'),
+                dispatcher,
+                { anchoMaximo: 920, altoMaximo: 560, tamanoFuente: 13, tamanoIcono: 24 }
+            );
+            ajustarTablero(board);
+            board.inicializar(datos);
+        });
+
+        view.handler('mensaje', (texto) => {
+            mostrarMensaje(texto);
+        });
+
+        view.handler('volverSalaOperaciones', (url) => {
+            document.getElementById('volverSalaOperaciones').addEventListener('click', () => {
+                window.location.href = url;
+            }, { once: true });
+        });
+
+        async function cerrar() {
+            let respuesta = await mostrarConfirmacion(
+                "Se ha cerrado la aplicacion en esta ventana",
+                "Intenar volver a abrirla",
+                "Cerrar"
+            );
+            if (respuesta) {
+                location.reload();
+            } else {
+                document.body.innerHTML = '';
+            }
+        }
+
+        if (!batallaId) {
+            mostrarMensaje('No se indicó una batalla para consultar.');
+        } else {
+            dispatcher.startView(view);
+            new SSECommandDispatcher(URL_SSE, dispatcher, cerrar);
+        }
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV de Santiago Sansalone</title>
+<meta name="description" content="CV de Santiago Sansalone, desarrollador web de Montevideo. Disponible para incorporación inmediata.">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308080a'/%3E%3Cpath d='M7 6h4v20H7zM14 6h4v20h-4zM21 6h4v20h-4z' fill='%23ff5a3c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilos.css">
+<link rel="stylesheet" href="cv.css">
+</head>
+<body>
+
+<header class="barra solida">
+  <a class="marca" href="../index.html">Santiago Sansalone</a>
+  <nav aria-label="Secciones">
+    <a href="../index.html#trabajos">Trabajos</a>
+    <a href="../index.html#sobre-mi">Sobre mí</a>
+    <a href="#hoja" aria-current="page">CV</a>
+    <a class="boton chico" href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main class="papel">
+  <aside>
+    <a class="boton" href="cv-santiago-sansalone.pdf" download>Descargar en PDF</a>
+    <button class="boton borde" type="button" onclick="print()">Imprimir</button>
+  </aside>
+
+  <article id="hoja">
+    <h1>Santiago Sansalone</h1>
+    <p class="puesto">Desarrollador web</p>
+    <p class="meta">Montevideo, Uruguay. Disponible para incorporación inmediata.</p>
+    <p class="meta vias"><a href="mailto:santiago.sansalone@gmail.com">santiago.sansalone@gmail.com</a> <a href="tel:+59896206640">+598 96 206 640</a> <a href="https://github.com/SSansalone">github.com/SSansalone</a></p>
+
+    <section>
+      <h2>Perfil</h2>
+      <p>Estudio Analista Programador en ORT. Programo en Java y C#, hago el frontend con React y trabajo con bases de datos SQL. Fuera de la facultad programé la web de UruguayRP y soy cofundador de Gambeta, un juego de fútbol online. Busco trabajo como programador junior.</p>
+    </section>
+
+    <section>
+      <h2>Experiencia</h2>
+      <div class="item">
+        <h3>Gambeta, cofundador <span>2026</span></h3>
+        <ul>
+          <li>Juego web para dirigir un club de fútbol y jugar una liga con amigos (gambetagame.com).</li>
+          <li>Creé el banco visual de los partidos, aporté ideas, parte del código y diseño.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>UruguayRP, desarrollo web, administración y ventas</h3>
+        <ul>
+          <li>Programé en React la web de un servidor de GTA V con más de 30.000 usuarios registrados (uruguayrp.com).</li>
+          <li>Fui encargado del cuerpo administrativo y después me encargué de las ventas.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Emprendimiento propio</h3>
+        <ul>
+          <li>Stock, ventas, atención y seguimiento de clientes.</li>
+          <li>Reportes en Excel y Google Sheets, y campañas de publicidad digital.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>PG Mercado de Carnes, atención al cliente <span>2024</span></h3>
+        <ul>
+          <li>Atención al cliente, cobro en caja, y organización, reposición y control de productos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Proyectos de la facultad</h2>
+      <div class="item">
+        <h3><b>Batalla naval</b> <small>Java, Spring Boot</small> <span>2026</span></h3>
+        <ul>
+          <li>Juego por turnos contra un jugador máquina con tres tácticas distintas. Usa los patrones State, Strategy, Observer y Command. Hecho de a dos.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3><b>Observatorio</b> <small>C#, ASP.NET Core, SQL Server</small> <span>2026</span></h3>
+        <ul>
+          <li>API REST para el préstamo de telescopios de un club: controla el peso que aguanta cada montura, descuenta el stock y guarda una auditoría. Hecho de a dos.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3><b>Despliegues</b> <small>Java</small> <span>2026</span></h3>
+        <ul>
+          <li>Cola, pila y listas dobles programadas nodo por nodo. Pasa los 95 tests del proyecto.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3><b>MovieList</b> <small>React, React Router, Chart.js</small> <span>2026</span></h3>
+        <ul>
+          <li>Panel para registrar películas, filtrarlas por fecha y ver en una gráfica qué géneros mirás más.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3><b>Censo</b> <small>Ionic, Capacitor, Leaflet</small> <span>2023</span></h3>
+        <ul>
+          <li>App de Android para censistas, con filtros por ocupación y mapa.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="lineas">
+      <h2>Conocimientos</h2>
+      <p><strong>Backend:</strong> Java, C#, .NET Framework, ASP.NET MVC, LINQ, APIs REST, Clean Architecture, SOLID</p>
+      <p><strong>Frontend:</strong> JavaScript, React, Node, HTML, CSS, Bootstrap</p>
+      <p><strong>Bases de datos:</strong> SQL Server, MySQL, MongoDB</p>
+      <p><strong>Herramientas:</strong> Git, GitHub, AWS</p>
+    </section>
+
+    <section class="lineas">
+      <h2>Educación e idiomas</h2>
+      <p><strong>Analista Programador</strong>, Universidad ORT Uruguay, en curso</p>
+      <p><strong>Bachillerato en Ingeniería</strong>, Colegio La Mennais, 2007 a 2021</p>
+      <p><strong>Idiomas:</strong> español nativo, inglés intermedio</p>
+    </section>
+  </article>
+</main>
+
+<footer class="banda" id="contacto">
+  <h2>¿Trabajamos juntos?</h2>
+  <p><a class="correo" href="mailto:santiago.sansalone@gmail.com">santiago.sansalone@gmail.com</a></p>
+  <p>Montevideo, Uruguay.<br><a href="https://github.com/SSansalone" target="_blank" rel="noopener">GitHub</a> <a href="../index.html">Volver a la página</a></p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala de operaciones - Batalla Naval</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Batalla Naval</p>
+                <h1>Sala de operaciones</h1>
+                <p class="page-introduction">Consulta las batallas disponibles o prepara una nueva partida.</p>
+                <p class="page-introduction">Proyecto en Java y Spring Boot. Para jugar acá, el servidor se pasó a JavaScript.</p>
+            </div>
+            <button id="iniciarNuevaBatalla" class="button button-primary" type="button">
+                Iniciar nueva batalla
+            </button>
+        </header>
+
+        <section class="summary-grid" aria-label="Resumen de batallas">
+            <article class="summary-card">
+                <span class="summary-label">Batallas ganadas</span>
+                <strong id="batallasGanadas">0</strong>
+            </article>
+            <article class="summary-card">
+                <span class="summary-label">Batallas perdidas</span>
+                <strong id="batallasPerdidas">0</strong>
+            </article>
+            <article class="summary-card">
+                <span class="summary-label">Éxito de la campaña</span>
+                <strong id="exitoBatallas">0%</strong>
+            </article>
+        </section>
+
+        <section class="content-card" aria-labelledby="batallas-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Partidas disponibles</p>
+                    <h2 id="batallas-title">Batallas</h2>
+                </div>
+                <span id="estadoCarga" class="status-message" role="status">Cargando...</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Lugar del combate</th>
+                            <th scope="col">Dimensiones</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Flota propia</th>
+                            <th scope="col">Flota enemiga</th>
+                            <th scope="col"><span class="visually-hidden">Acción</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaBatallas"></tbody>
+                </table>
+            </div>
+            <p id="sinBatallas" class="empty-state" hidden>No hay batallas disponibles.</p>
+        </section>
+    </main>
+
+    <script src="utilesVista.js"></script>
+    <script src="servidor.js"></script>
+    <script src="CommandDispatcher.js"></script>
+    <script src="SSECommandDispatcher.js"></script>
+    <script>
+    {
+
+        const view = dispatcher.registerView('salaDeOperaciones', {
+            urlInicio: '/salaDeOperaciones/vistaConectada',
+            urlCierre: '/salaDeOperaciones/vistaDesconectada',
+            onError: (status, texto) => mostrarError(`Error ${status}: ${texto}`),
+            onException: (mensaje) => mostrarError(mensaje)
+        });
+
+        const listaBatallas = document.getElementById('listaBatallas');
+        const sinBatallas = document.getElementById('sinBatallas');
+        const estadoCarga = document.getElementById('estadoCarga');
+        const URL_SSE = '/salaDeOperaciones/registrarSSE';
+
+        view.handler('batallasGanadas', (cantidad) => {
+            document.getElementById('batallasGanadas').textContent = cantidad;
+        });
+
+        view.handler('batallasPerdidas', (cantidad) => {
+            document.getElementById('batallasPerdidas').textContent = cantidad;
+        });
+
+        view.handler('exitoBatallas', (porcentaje) => {
+            document.getElementById('exitoBatallas').textContent = `${porcentaje}%`;
+        });
+
+        view.handler('entrarBatalla', (url) => {
+            window.rutaEntrarBatalla = url;
+        });
+
+        view.handler('navegarBatalla', (url) => {
+            window.location.href = url;
+        });
+
+        view.handler('iniciarNuevaBatalla', (url) => {
+            document.getElementById('iniciarNuevaBatalla').addEventListener('click', () => {
+                window.location.href = url;
+            });
+        });
+
+        view.handler('listaBatallas', (batallas) => {
+            listaBatallas.replaceChildren();
+            estadoCarga.textContent = '';
+            sinBatallas.hidden = batallas.length > 0;
+
+            batallas.forEach((batalla) => {
+                const fila = document.createElement('tr');
+                fila.innerHTML = `
+                    <td data-label="Lugar del combate">${escapeHtml(batalla.lugarCombate)}</td>
+                    <td data-label="Dimensiones">${escapeHtml(batalla.dimensionesOceano)}</td>
+                    <td data-label="Estado">
+                        <span class="state-badge ${claseEstado(batalla.estado)}">${escapeHtml(batalla.estado)}</span>
+                    </td>
+                    <td data-label="Flota propia">${escapeHtml(batalla.integridadFlotaPropia)}</td>
+                    <td data-label="Flota enemiga">${escapeHtml(batalla.integridadFlotaEnemiga)}</td>
+                    <td data-label="Acción">
+                        <button class="button button-secondary button-small" type="button">
+                            Entrar
+                        </button>
+                    </td>
+                `;
+
+                fila.querySelector('button').addEventListener('click', () => {
+                    dispatcher.submit(window.rutaEntrarBatalla, { id: batalla.id });
+                });
+                listaBatallas.appendChild(fila);
+            });
+        });
+
+        function escapeHtml(valor) {
+            const elemento = document.createElement('span');
+            elemento.textContent = valor ?? '';
+            return elemento.innerHTML;
+        }
+
+        function claseEstado(estado) {
+            const clases = {
+                'Ganada': 'state-won',
+                'En combate': 'state-active',
+                'Perdida': 'state-lost',
+                'En preparación': 'state-preparing'
+            };
+
+            return clases[estado] ?? 'state-preparing';
+        }
+
+        function mostrarError(mensaje) {
+            estadoCarga.textContent = mensaje;
+            estadoCarga.classList.add('error-message');
+        }
+
+        async function cerrar() {
+            let respuesta = await mostrarConfirmacion(
+                "Se ha cerrado la aplicacion en esta ventana",
+                "Intenar volver a abrirla",
+                "Cerrar"
+            );
+            if (respuesta) {
+                location.reload();
+            } else {
+                document.body.innerHTML = '';
+            }
+        }
+
+        dispatcher.startView(view);
+        const sseConnection = new SSECommandDispatcher(
+            URL_SSE,
+            dispatcher,
+            cerrar);
+    }
+    </script>
+</body>
+</html>

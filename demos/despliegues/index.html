@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Despliegues</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hammersmith+One&family=Overpass:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light; --amarillo: #ffcd00; --tinta: #151515; --objetos: #00694a; --titulo: "Hammersmith One", "Trebuchet MS", sans-serif; --texto: Overpass, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--amarillo); color: var(--tinta); font: 17px/1.5 var(--texto); padding: 28px max(5vw, 16px) 48px; }
+h1, h3 { font-family: var(--titulo); font-weight: 400; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(34px, 5vw, 48px); }
+header p { max-width: 70ch; margin: 8px 0 0; }
+.juego { background: #fff; }
+/* Despliegues */
+.juego { margin-top: 32px; border: 5px solid var(--tinta); border-radius: 10px; overflow: hidden; }
+.mandos { display: flex; flex-wrap: wrap; background: var(--tinta); gap: 5px; }
+.mandos button { flex: 1 1 200px; border: 0; background: var(--objetos); color: #fff; font: 700 18px var(--texto); padding: 16px 20px; min-height: 56px; cursor: pointer; }
+.mandos button:hover { background: #00523a; }
+.mandos button:focus-visible { outline: 4px solid var(--amarillo); outline-offset: -6px; }
+.mandos button:disabled { background: #4b4f4d; color: #dcdedd; cursor: default; }
+.estructuras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.estructuras > div { padding: 24px; min-height: 420px; }
+.estructuras > div + div { border-left: 5px solid var(--tinta); }
+.estructuras h3 { font-size: 28px; }
+.estructuras p { margin: 4px 0 18px; font-size: 16px; }
+.estructuras ol { list-style: none; margin: 0; padding: 0; }
+.estructuras li { background: var(--amarillo); border-radius: 6px; padding: 8px 12px; margin-bottom: 8px; font-size: 16px; line-height: 1.35; }
+.estructuras li b { display: block; font-size: 18px; }
+.estructuras li.nuevo { animation: entra .35s ease-out; }
+.estructuras li.vacia { background: none; border: 2px dashed #8a8f8c; }
+#lista li { background: #cfeadd; }
+#pila li { background: #e6e6e6; }
+#pila li:first-child:not(.vacia) { background: var(--tinta); color: #fff; }
+.estado { max-width: none; margin: 0; padding: 14px 24px; border-top: 5px solid var(--tinta); font-weight: 600; }
+@keyframes entra { from { transform: translateY(-14px); opacity: .2; } }
+
+
+@media (max-width: 700px) {
+  .estructuras { grid-template-columns: minmax(0, 1fr); }
+  .estructuras > div { min-height: 0; padding: 18px; }
+  .estructuras > div + div { border-left: 0; border-top: 5px solid var(--tinta); }
+  .mandos button { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .estructuras li.nuevo { animation: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Despliegues</h1>
+  <p>Administra en qué orden se activan los modelos de IA de una región. Es la lógica del proyecto en Java, pasada a JavaScript: pedí despliegues, procesalos y fijate por dónde se mueve cada uno.</p>
+</header>
+<div class="juego">
+      <div class="mandos">
+        <button id="b-pedir">Pedir despliegue</button>
+        <button id="b-procesar">Procesar siguiente</button>
+        <button id="b-retirar">Retirar el último</button>
+      </div>
+      <div class="estructuras">
+        <div><h3>Pendientes</h3><p>Cola: sale el que llegó primero.</p><ol id="cola"></ol></div>
+        <div><h3>Activos</h3><p>Lista doble: siempre ordenada por código.</p><ol id="lista"></ol></div>
+        <div><h3>Historial</h3><p>Pila: se retira el último que entró.</p><ol id="pila"></ol></div>
+      </div>
+      <p class="estado" id="estado" role="status">Región São Paulo, con tres pedidos en espera y dos modelos activos.</p>
+    </div>
+  
+<script src="despliegues.js"></script>
+</body>
+</html>

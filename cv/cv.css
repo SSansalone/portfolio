@@ -1,0 +1,60 @@
+/* CV: la barra y el contacto vienen de estilos.css; acá va la hoja */
+html { scroll-padding-top: 100px; }
+.barra.solida { background: var(--negro); }
+.barra [aria-current] { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.papel { --tinta: #121113; --tenue: #5c5758; color-scheme: light; background: #fff; color: var(--tinta); display: grid; grid-template-columns: 210px minmax(0, 820px); gap: 40px 9vw; padding: 150px var(--lado) 110px; font-size: 17px; }
+.papel :focus-visible { outline-color: var(--tinta); }
+.papel aside { position: sticky; top: 130px; align-self: start; display: grid; gap: 12px; }
+.papel .boton { font: 700 17px/1.4 Archivo, "Segoe UI", sans-serif; text-align: center; padding: 11px 18px; cursor: pointer; }
+.papel aside a.boton:hover { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.papel .borde { background: none; color: var(--tinta); border-color: #12111366; }
+.papel .borde:hover { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.papel h1 { font-size: clamp(38px, 5vw, 68px); margin-bottom: .2em; }
+.papel p { margin: 0; }
+.puesto { font-size: clamp(20px, 1.9vw, 25px); font-weight: 700; }
+.papel .meta { color: var(--tenue); margin-top: 8px; }
+.vias { display: flex; flex-wrap: wrap; gap: 2px 22px; }
+.papel a:not(.boton) { text-underline-offset: 4px; text-decoration-color: #12111366; }
+.papel a:not(.boton):hover { color: var(--tinta); text-decoration-color: currentColor; }
+.papel section { margin-top: 40px; }
+.papel h2 { font-size: 19px; font-stretch: 112%; line-height: 1.3; letter-spacing: 0; padding-bottom: 7px; margin-bottom: 14px; border-bottom: 2px solid var(--coral); }
+.papel h3 { display: flex; justify-content: space-between; gap: 20px; color: inherit; font-size: 18px; line-height: 1.4; margin: 0; }
+.papel h3 span { font-weight: 400; color: var(--tenue); font-variant-numeric: tabular-nums; }
+.item + .item { margin-top: 18px; }
+.papel h3:has(small) { justify-content: flex-start; gap: 0 12px; }
+.papel small { font-size: 16px; font-weight: 400; color: var(--tenue); margin-right: auto; }
+.papel ul { margin: 3px 0 0; padding-left: 1.1em; }
+.papel li::marker { color: var(--coral); }
+.lineas p + p { margin-top: 5px; }
+
+@media (max-width: 860px) {
+  .papel { grid-template-columns: minmax(0, 1fr); padding-top: 100px; padding-bottom: 70px; }
+  .papel aside { position: static; grid-template-columns: 1fr 1fr; }
+  .papel .boton { font-size: 16px; padding: 11px 8px; }
+  .vias { flex-direction: column; }
+  .barra nav a[href$="#sobre-mi"] { display: none; }
+}
+@media (max-width: 480px) {
+  .barra nav a[href$="#trabajos"] { display: none; }
+  .papel h3:has(small) { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .papel small { grid-row: 2; grid-column: 1 / -1; }
+}
+
+@page { size: A4; margin: 12mm 16mm; }
+@media print {
+  :root, html, body { color-scheme: light; background: #fff; }
+  .barra, .papel aside, footer { display: none; }
+  .papel { display: block; padding: 0; font-size: 9.7pt; line-height: 1.38; }
+  .papel h1 { font-size: 26pt; }
+  .puesto { font-size: 13pt; }
+  .papel .meta { margin-top: 1mm; }
+  .vias { flex-direction: row; gap: 0 6mm; }
+  .papel section { margin-top: 4.6mm; }
+  .papel h2 { font-size: 11.5pt; padding-bottom: 1mm; margin-bottom: 2mm; border-bottom-width: 1pt; break-after: avoid; }
+  .papel h3 { font-size: 10.3pt; }
+  .papel small { font-size: 9.7pt; }
+  .papel ul { margin-top: 0; }
+  .item { break-inside: avoid; }
+  .item + .item { margin-top: 2.1mm; }
+  .lineas p + p { margin-top: .6mm; }
+}
