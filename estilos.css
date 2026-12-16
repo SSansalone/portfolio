@@ -107,6 +107,7 @@ dd + dt { margin-top: 20px; }
 .correo { font-size: clamp(18px, 4.6vw, 70px); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; text-decoration-thickness: .06em; text-underline-offset: .16em; }
 .correo:hover { text-decoration-thickness: .12em; }
 #contacto p { margin: 28px 0 0; }
+#contacto .telefono { margin-top: 10px; }
 #contacto p:last-child { margin-top: 64px; font-weight: 600; }
 #contacto p:last-child a { display: inline-block; margin-right: 18px; }
 
