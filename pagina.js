@@ -6,7 +6,9 @@
   const fichas = [...document.querySelectorAll(".fichas article")];
   const total = fichas.length;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
-  const foto = (i) => `img/${fichas[Math.max(i, 1) - 1].dataset.img}.jpg`;
+  // La versión en inglés está en /en/ y usa las mismas imágenes
+  const raiz = document.currentScript.getAttribute("src").replace("pagina.js", "");
+  const foto = (i) => `${raiz}img/${fichas[Math.max(i, 1) - 1].dataset.img}.jpg`;
 
   // Abierta con doble clic no hay servidor que busque el index.html de cada carpeta
   if (location.protocol === "file:") document.querySelectorAll("a[href$='/']:not([href^=http])").forEach((a) => { a.href += "index.html"; });
@@ -20,7 +22,7 @@
     ["despliegues", "uruguayrp", "observatorio-admin", "batalla", "reservas"],
   ];
   $(".muro").innerHTML = muro.map((col) => `<div>${[...col, ...col].map((n) =>
-    `<img src="img/muro/${n}.jpg" width="640" height="400" alt="" style="--b:${color[n.split("-")[0]]}">`).join("")}</div>`).join("");
+    `<img src="${raiz}img/muro/${n}.jpg" width="640" height="400" alt="" style="--b:${color[n.split("-")[0]]}">`).join("")}</div>`).join("");
 
   indice.innerHTML = fichas.map((f, i) => `<li><button type="button" data-ir="${i + 1}" aria-label="${f.querySelector("h2").textContent}">${f.querySelector("h2").textContent}</button></li>`).join("");
   const botones = [...indice.querySelectorAll("button")];
@@ -143,6 +145,13 @@
     const b = e.target.closest("[data-ir]");
     if (b) { e.preventDefault(); ir(+b.dataset.ir); }
   });
+
+  // Al cambiar de idioma se sigue en el mismo lugar
+  try {
+    $(".idioma").addEventListener("click", () => { sessionStorage.lugar = scrollY; });
+    if (sessionStorage.lugar) scrollTo({ top: +sessionStorage.lugar, behavior: "instant" });
+    delete sessionStorage.lugar;
+  } catch {}
 
   // "Trabajos" desde el CV entra directo al primero
   if (location.hash === "#trabajos") addEventListener("load", () => setTimeout(() => ir(1)));
