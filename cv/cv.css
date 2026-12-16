@@ -14,6 +14,8 @@ html { scroll-padding-top: 100px; }
 .puesto { font-size: clamp(20px, 1.9vw, 25px); font-weight: 700; }
 .papel .meta { color: var(--tenue); margin-top: 8px; }
 .vias { display: flex; flex-wrap: wrap; gap: 2px 22px; }
+/* El link a la página solo hace falta en el PDF y al imprimir */
+.en-papel { display: none; }
 .papel a:not(.boton) { text-underline-offset: 4px; text-decoration-color: #12111366; }
 .papel a:not(.boton):hover { color: var(--tinta); text-decoration-color: currentColor; }
 .papel section { margin-top: 40px; }
@@ -48,7 +50,8 @@ html { scroll-padding-top: 100px; }
   .papel h1 { font-size: 26pt; }
   .puesto { font-size: 13pt; }
   .papel .meta { margin-top: 1mm; }
-  .vias { flex-direction: row; gap: 0 6mm; }
+  .vias { flex-direction: row; gap: 0 5mm; }
+  .en-papel { display: inline; }
   .papel section { margin-top: 4.6mm; }
   .papel h2 { font-size: 11.5pt; padding-bottom: 1mm; margin-bottom: 2mm; border-bottom-width: 1pt; break-after: avoid; }
   .papel h3 { font-size: 10.3pt; }
